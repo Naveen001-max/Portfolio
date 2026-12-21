@@ -1,15 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Naveen Singh — AI &amp; Python Developer</title>
+<meta name="description" content="Naveen Singh — AI & Python developer specializing in machine learning, data analytics and intelligent systems. B.Tech AI & Data Science student." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%2300f0ff' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%2300f0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
 
-  <!DOCTYPE html>
-  <html lang="en">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Futuristic Portfolio Website</title>
-    </head>
+<!-- HUD scanline / grain overlay -->
+<div class="hud-overlay" aria-hidden="true"></div>
+<div class="noise-layer" aria-hidden="true"></div>
 
-    <body>
-      <div id="root"></div>
-      <script type="module" src="/src/main.tsx"></script>
-    </body>
-  </html>
-  
+<!-- Custom cursor -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- Boot sequence -->
+<div id="boot" class="boot">
+  <div class="boot-inner">
+    <div class="boot-ring"></div>
+    <p class="boot-text mono">INITIALIZING<span class="boot-dots"></span></p>
+    <p class="boot-sub mono" id="bootPct">0%</p>
+  </div>
+</div>
+
+<!-- Portal transition layer -->
+<div id="portal" class="portal" aria-hidden="true">
+  <div class="portal-core"></div>
+  <div class="portal-rings"></div>
+  <p class="portal-label mono">ESTABLISHING UPLINK<span class="portal-target"></span></p>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">
+      <span class="nav-brand-mark">N.</span>
+      <span class="nav-brand-text mono">SINGH / SYS</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about" data-nav>About</a>
+      <a href="#skills" data-nav>Skills</a>
+      <a href="#projects" data-nav>Projects</a>
+      <a href="#certs" data-nav>Certs</a>
+      <a href="#contact" data-nav>Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Transmit Message</a>
+    <button class="nav-burger" id="navBurger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <canvas id="scene" class="hero-canvas"></canvas>
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <div class="hero-grid">
+    <div class="hud-corner hud-tl mono">N.SINGH // AI.SYS</div>
+    <div class="hud-corner hud-tr mono" id="clock">00:00:00 IST</div>
+    <div class="hud-corner hud-bl mono">LAT 28.73°N · LON 77.43°E</div>
+    <div class="hud-corner hud-br mono">GREATER NOIDA, IN</div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow mono">// PORTFOLIO.SYSTEM.ONLINE</p>
+      <h1 class="hero-title">
+        <span class="line" data-text="Naveen Singh">Naveen Singh</span>
+      </h1>
+      <p class="hero-role mono">PYTHON DEVELOPER <span class="dot">·</span> AI / ML ENGINEER <span class="dot">·</span> DATA ANALYST</p>
+      <p class="hero-desc">
+        I build intelligent systems that turn raw data into decisions — from
+        machine learning pipelines to AI-powered products people actually ship.
+        Currently pursuing a B.Tech in AI &amp; Data Science.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">
+          <span>View Live Projects</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="mailto:ns4483382@gmail.com" class="btn btn-ghost">
+          <span>Contact Me</span>
+        </a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://github.com/Naveen001-max" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.52c0 5.02 3.26 9.28 7.78 10.78.57.1.78-.25.78-.56 0-.27-.01-1.17-.02-2.12-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.27-5.19-5.64 0-1.25.44-2.27 1.17-3.07-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.75.11 3.04.73.8 1.17 1.82 1.17 3.07 0 4.38-2.66 5.34-5.2 5.63.41.35.77 1.04.77 2.11 0 1.52-.01 2.75-.01 3.12 0 .31.21.67.79.56A11.53 11.53 0 0 0 23.02 11.5C23.02 5.24 18.27.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/naveen-singh-5865382a4" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-portrait">
+      <div class="portrait-ring"></div>
+      <div class="portrait-frame">
+        <img src="assets/profile.jpg" alt="Naveen Singh" />
+        <div class="portrait-scan"></div>
+        <div class="portrait-tag mono">ID VERIFIED</div>
+      </div>
+      <div class="portrait-stats mono">
+        <div><span>EXP</span><b>2+ YRS</b></div>
+        <div><span>STACK</span><b>PY / ML / AI</b></div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-cue mono" aria-label="Scroll down">
+    <span>SCROLL</span>
+    <div class="scroll-line"><div class="scroll-dot"></div></div>
+  </a>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="section-inner">
+    <h2 class="section-title" data-reveal>
+      <span class="idx mono">01</span> About
+    </h2>
+
+    <div class="about-grid">
+      <div class="about-copy" data-reveal>
+        <p>
+          I'm Naveen Singh, a Python developer with a foundation in Artificial
+          Intelligence and Data Science, currently pursuing my B.Tech at IIMT
+          College of Engineering, Greater Noida. I care about writing clean,
+          efficient code and turning messy data into systems people can trust.
+        </p>
+        <p>
+          I specialize in integrating machine learning models into real
+          applications, backend automation, and AI-assisted tooling — the
+          kind of work that goes from a Jupyter notebook to a product with a
+          real user base. I'm proactive about picking up new frameworks,
+          debugging thoroughly, and shipping things that work in production,
+          not just in a demo.
+        </p>
+        <p>
+          Outside of coursework, I build and ship independent projects —
+          several are live right now and linked below. My goal is to grow
+          into a full-stack, AI-focused engineer who can take an idea from
+          data to deployed product.
+        </p>
+        <div class="trait-row">
+          <span class="trait">Problem Solver</span>
+          <span class="trait">Quick Learner</span>
+          <span class="trait">Ships Fast</span>
+          <span class="trait">AI-Native</span>
+        </div>
+      </div>
+
+      <div class="about-timeline" data-reveal>
+        <h3 class="mono timeline-head">// EDUCATION.LOG</h3>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <p class="tl-date mono">2023 — 2027 · ONGOING</p>
+            <p class="tl-title">B.Tech, AI &amp; Data Science</p>
+            <p class="tl-sub">IIMT College of Engineering, Greater Noida</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <p class="tl-date mono">2022 — 2023</p>
+            <p class="tl-title">Higher Secondary (12th)</p>
+            <p class="tl-sub">Flora Dale Sr. Sec. School, Dilshad Garden</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section section-alt">
+  <div class="section-inner">
+    <h2 class="section-title" data-reveal><span class="idx mono">02</span> Skills</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card" data-reveal>
+        <h3 class="mono">PROGRAMMING</h3>
+        <ul class="skill-list">
+          <li><span>Python</span><div class="bar"><i style="--w:92%"></i></div></li>
+          <li><span>SQL</span><div class="bar"><i style="--w:85%"></i></div></li>
+          <li><span>JavaScript</span><div class="bar"><i style="--w:75%"></i></div></li>
+          <li><span>HTML / CSS</span><div class="bar"><i style="--w:80%"></i></div></li>
+        </ul>
+      </div>
+      <div class="skill-card" data-reveal>
+        <h3 class="mono">AI / DATA</h3>
+        <ul class="skill-list">
+          <li><span>Pandas / NumPy</span><div class="bar"><i style="--w:88%"></i></div></li>
+          <li><span>Scikit-learn</span><div class="bar"><i style="--w:80%"></i></div></li>
+          <li><span>LLM / Agent APIs</span><div class="bar"><i style="--w:85%"></i></div></li>
+          <li><span>Matplotlib / Seaborn</span><div class="bar"><i style="--w:85%"></i></div></li>
+        </ul>
+      </div>
+      <div class="skill-card" data-reveal>
+        <h3 class="mono">VISUALIZATION</h3>
+        <ul class="skill-list">
+          <li><span>Tableau</span><div class="bar"><i style="--w:85%"></i></div></li>
+          <li><span>Power BI</span><div class="bar"><i style="--w:80%"></i></div></li>
+          <li><span>Excel</span><div class="bar"><i style="--w:90%"></i></div></li>
+          <li><span>Jupyter Notebook</span><div class="bar"><i style="--w:90%"></i></div></li>
+        </ul>
+      </div>
+      <div class="skill-card" data-reveal>
+        <h3 class="mono">TOOLING</h3>
+        <ul class="skill-list">
+          <li><span>Git / GitHub</span><div class="bar"><i style="--w:85%"></i></div></li>
+          <li><span>Vite / React</span><div class="bar"><i style="--w:78%"></i></div></li>
+          <li><span>FastAPI / Flask</span><div class="bar"><i style="--w:75%"></i></div></li>
+          <li><span>Docker (basics)</span><div class="bar"><i style="--w:65%"></i></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="section-inner">
+    <h2 class="section-title" data-reveal><span class="idx mono">03</span> Projects</h2>
+    <p class="section-lead" data-reveal>
+      Real, deployed work — click <b>Launch</b> to open the live project.
+      The transition is a portal effect; it opens the real production URL in a new tab.
+    </p>
+
+    <div class="project-grid">
+
+      <article class="proj-card proj-feature" data-reveal>
+        <div class="proj-tagrow">
+          <span class="proj-tag proj-tag-live mono">● LIVE</span>
+          <span class="proj-tag mono">FEATURED</span>
+        </div>
+        <h3>ClientPulse</h3>
+        <p>AI-powered CRM for freelancers — track clients, send invoices, and auto-draft
+          follow-up emails with AI. Glassmorphic dashboard with revenue charts, a
+          Kanban pipeline, and a built-in $0→$10K MRR launch roadmap.</p>
+        <div class="proj-stack mono">React 18 · Claude AI · Vite · Vercel</div>
+        <div class="proj-actions">
+          <button class="btn btn-primary btn-launch" data-url="https://clientpulse-red.vercel.app" data-name="ClientPulse">
+            <span>Launch</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <a class="btn btn-ghost" href="https://github.com/Naveen001-max/clientpulse" target="_blank" rel="noopener noreferrer">Source</a>
+        </div>
+      </article>
+
+      <article class="proj-card proj-feature" data-reveal>
+        <div class="proj-tagrow">
+          <span class="proj-tag proj-tag-live mono">● LIVE</span>
+          <span class="proj-tag mono">3D UI</span>
+        </div>
+        <h3>ARCFORM AI</h3>
+        <p>A holographic 3D structural-engineering platform. Describe a structure in
+          plain language — "build an iconic bridge 700m long with a viewpoint" — and
+          Groq's Llama-3.3-70B plus an offline neural fallback render it in 3D.</p>
+        <div class="proj-stack mono">Three.js · Groq (Llama-3.3-70B) · TensorFlow.js</div>
+        <div class="proj-actions">
+          <button class="btn btn-primary btn-launch" data-url="https://arcform-ai.vercel.app" data-name="ARCFORM AI">
+            <span>Launch</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <a class="btn btn-ghost" href="https://github.com/Naveen001-max/arcform-ai" target="_blank" rel="noopener noreferrer">Source</a>
+        </div>
+      </article>
+
+      <article class="proj-card proj-feature" data-reveal>
+        <div class="proj-tagrow">
+          <span class="proj-tag proj-tag-live mono">● LIVE</span>
+          <span class="proj-tag mono">FULL-STACK</span>
+        </div>
+        <h3>Page Pulse</h3>
+        <p>Instant website health &amp; SEO auditor. Enter any public URL and get HTTP
+          status, response time, metadata quality, missing ALT text, and a weighted
+          health score — rendered behind a lazy-loaded 3D hero scene.</p>
+        <div class="proj-stack mono">React 19 + TS · FastAPI · httpx · Three Fiber</div>
+        <div class="proj-actions">
+          <button class="btn btn-primary btn-launch" data-url="https://page-pulse-bice-ten.vercel.app" data-name="Page Pulse">
+            <span>Launch</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <a class="btn btn-ghost" href="https://github.com/Naveen001-max/page-pulse" target="_blank" rel="noopener noreferrer">Source</a>
+        </div>
+      </article>
+
+      <article class="proj-card" data-reveal>
+        <div class="proj-tagrow">
+          <span class="proj-tag mono">LOCAL / GPU</span>
+        </div>
+        <h3>VisionAI Video Generator</h3>
+        <p>True AI video diffusion (AnimateDiff architecture) running 100% locally on
+          a 4GB GPU — no subscriptions, no cloud. Temporal attention keeps objects
+          coherent across every generated frame.</p>
+        <div class="proj-stack mono">Python · Flask · Diffusers · PyTorch</div>
+        <div class="proj-actions">
+          <a class="btn btn-ghost btn-wide" href="https://github.com/Naveen001-max/VisionAI-VideoGenerator" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
+        </div>
+      </article>
+
+      <article class="proj-card" data-reveal>
+        <div class="proj-tagrow">
+          <span class="proj-tag mono">RESEARCH LAB</span>
+        </div>
+        <h3>LLM Network &amp; QoE Lab</h3>
+        <p>A real network-emulation lab for measuring LLM chat latency under actual
+          Linux <code>tc/netem</code> traffic shaping — true TTFT and stream-completion
+          timing, not simulated numbers.</p>
+        <div class="proj-stack mono">Python · FastAPI · Docker · Linux tc/netem</div>
+        <div class="proj-actions">
+          <a class="btn btn-ghost btn-wide" href="https://github.com/Naveen001-max/llm-qoe-lab" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
+        </div>
+      </article>
+
+      <article class="proj-card proj-cta" data-reveal>
+        <h3>More on GitHub</h3>
+        <p>22 repositories and counting — experiments, tools, and work in progress.</p>
+        <div class="proj-actions">
+          <a class="btn btn-primary btn-wide" href="https://github.com/Naveen001-max?tab=repositories" target="_blank" rel="noopener noreferrer">
+            <span>Browse All Repos</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs" class="section section-alt">
+  <div class="section-inner">
+    <h2 class="section-title" data-reveal><span class="idx mono">04</span> Certifications</h2>
+
+    <div class="cert-grid">
+      <figure class="cert-card" data-reveal>
+        <div class="cert-img-wrap">
+          <img src="assets/cert-tata.jpg" alt="Tata GenAI Powered Data Analytics Job Simulation certificate" loading="lazy" />
+        </div>
+        <figcaption>
+          <p class="cert-date mono">AUGUST 2025</p>
+          <h3>GenAI Powered Data Analytics</h3>
+          <p class="cert-issuer">Tata · via Forage</p>
+          <p class="cert-desc">Exploratory data analysis and risk profiling, predicting
+            delinquency with AI, business storytelling for a collections strategy,
+            and implementing an AI-driven collections workflow.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="cert-card" data-reveal>
+        <div class="cert-img-wrap">
+          <img src="assets/cert-deloitte.jpg" alt="Deloitte Data Analytics Job Simulation certificate" loading="lazy" />
+        </div>
+        <figcaption>
+          <p class="cert-date mono">AUGUST 2025</p>
+          <h3>Data Analytics Job Simulation</h3>
+          <p class="cert-issuer">Deloitte · via Forage</p>
+          <p class="cert-desc">Practical tasks in data analysis and forensic
+            technology as part of Deloitte's data analytics virtual experience
+            program.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="section-inner">
+    <h2 class="section-title" data-reveal><span class="idx mono">05</span> Contact</h2>
+
+    <div class="contact-grid">
+      <div class="contact-info" data-reveal>
+        <p class="section-lead">Have a project, role, or idea in mind? Send a message
+          directly — it opens your email client with everything filled in, ready to send.</p>
+
+        <a class="contact-row" href="mailto:ns4483382@gmail.com">
+          <span class="contact-ico" aria-hidden="true">✉</span>
+          <span>
+            <b>Email</b>
+            <em>ns4483382@gmail.com</em>
+          </span>
+        </a>
+        <a class="contact-row" href="tel:+917011393407">
+          <span class="contact-ico" aria-hidden="true">☎</span>
+          <span>
+            <b>Phone</b>
+            <em>+91 70113 93407</em>
+          </span>
+        </a>
+        <div class="contact-row">
+          <span class="contact-ico" aria-hidden="true">⌖</span>
+          <span>
+            <b>Location</b>
+            <em>Loni, Ghaziabad, Uttar Pradesh, India</em>
+          </span>
+        </div>
+        <a class="contact-row" href="https://github.com/Naveen001-max" target="_blank" rel="noopener noreferrer">
+          <span class="contact-ico" aria-hidden="true">⌘</span>
+          <span><b>GitHub</b><em>github.com/Naveen001-max</em></span>
+        </a>
+        <a class="contact-row" href="https://linkedin.com/in/naveen-singh-5865382a4" target="_blank" rel="noopener noreferrer">
+          <span class="contact-ico" aria-hidden="true">in</span>
+          <span><b>LinkedIn</b><em>naveen-singh-5865382a4</em></span>
+        </a>
+      </div>
+
+      <form class="contact-form" id="contactForm" data-reveal>
+        <label class="field">
+          <span class="mono">NAME</span>
+          <input type="text" name="name" required placeholder="Your name" />
+        </label>
+        <label class="field">
+          <span class="mono">EMAIL</span>
+          <input type="email" name="email" required placeholder="you@example.com" />
+        </label>
+        <label class="field">
+          <span class="mono">SUBJECT</span>
+          <input type="text" name="subject" required placeholder="What's this about?" />
+        </label>
+        <label class="field">
+          <span class="mono">MESSAGE</span>
+          <textarea name="message" rows="5" required placeholder="Tell me about it…"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-wide">
+          <span>Send via Email</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="field-note mono">Opens your email app with this message pre-filled —
+          nothing is sent from this page itself.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="mono">© <span id="year"></span> NAVEEN SINGH — BUILT FROM SCRATCH, NO TEMPLATES</p>
+    <div class="footer-links">
+      <a href="https://github.com/Naveen001-max" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://linkedin.com/in/naveen-singh-5865382a4" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:ns4483382@gmail.com">Email</a>
+      <a href="#hero">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
