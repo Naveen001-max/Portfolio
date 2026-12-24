@@ -32,19 +32,21 @@ python3 -m http.server 8080
 - **Netlify**: drag this folder onto [app.netlify.com/drop](https://app.netlify.com/drop).
 - **GitHub Pages**: push this folder to a repo, enable Pages in Settings.
 
-## About the Experience section
+## Experience & Certifications
 
-I could not pull your LinkedIn data automatically — LinkedIn requires login,
-so it isn't scrapable. The Experience section currently shows your real,
-verifiable work: your independent projects and your two Forage
-certifications, with honest framing ("independent" rather than invented job
-titles).
+Both sections now reflect your real LinkedIn data:
 
-**To add real employment history or more certifications:** paste the text
-from LinkedIn's Experience / Licenses & Certifications sections (or export
-your profile as a PDF) in your next message, and I'll wire it into
-`js/main.js` → the `expData` array, and add more cards to the Certifications
-section — using only what you actually provide.
+- **Experience**: R&D Intern at IIT Delhi, GDG on Campus IIMT Management
+  Co-Lead, and AI & Data Analytics Intern at InAmigos Foundation — edit these
+  in `js/main.js` → the `expData` array.
+- **Certifications**: all 5 of your credentials (Tata, Deloitte Australia,
+  two Packt/Coursera deep-learning courses, and the InAmigos internship
+  certificate), with real credential IDs and verification links where
+  LinkedIn provided one — edit these directly in `index.html` under
+  `<section id="certs">`.
+
+To add more of either later, just paste the new LinkedIn text in chat and
+I'll slot it in the same way.
 
 ## File structure
 
