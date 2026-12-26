@@ -203,11 +203,7 @@ a.btn-ghost{padding:13px 22px;}
 }
 .tilt-inner img{width:100%; height:100%; object-fit:cover;}
 .portrait-glow{position:absolute; inset:0; background:linear-gradient(135deg, transparent 50%, color-mix(in oklch, var(--color-accent) 35%, transparent)); mix-blend-mode:overlay;}
-.menu-anchor{
-  position:absolute; bottom:-16px; right:14px; width:38px; height:38px; border-radius:50%; background:var(--color-glass);
-  border:1px solid var(--color-rule-2); display:flex; align-items:center; justify-content:center; font-size:1.2rem;
-  box-shadow:var(--shadow-card); color:var(--color-muted);
-}
+
 @media (max-width:980px){
   .hero-inner{margin:0 auto; text-align:center; max-width:640px; padding:0 20px;}
   .hero-stats{justify-content:center;} .hero-actions{justify-content:center;}
