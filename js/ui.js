@@ -79,13 +79,16 @@ window.UI = (function () {
     els.forEach((el) => obs.observe(el));
   }
 
-  /* ---------- liquid morph full-screen transition ---------- */
-  function liquidLaunch(url, name, originEl) {
+  /* ---------- liquid morph full-screen transition ----------
+     IMPORTANT: `openedWindow` must be a window handle already created
+     synchronously inside the click handler (window.open called directly
+     on click), otherwise popup blockers silently kill it. */
+  function liquidLaunch(url, name, originEl, openedWindow) {
     const morph = document.getElementById('morph');
     const path = document.getElementById('morphPath');
     const label = document.getElementById('morphLabel');
     if (!morph || reduceMotion) {
-      window.open(url, '_blank', 'noopener');
+      if (openedWindow) { openedWindow.location.href = url; } else { window.open(url, '_blank', 'noopener'); }
       return;
     }
     const rect = originEl ? originEl.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
@@ -113,7 +116,6 @@ window.UI = (function () {
       path.setAttribute('d', d);
     }
 
-    const opened = window.open('', '_blank');
     function step() {
       frame++;
       const p = Math.min(1, frame / totalFrames);
@@ -121,7 +123,7 @@ window.UI = (function () {
       if (frame < totalFrames) {
         requestAnimationFrame(step);
       } else {
-        if (opened) { opened.location.href = url; } else { window.open(url, '_blank', 'noopener'); }
+        if (openedWindow) { openedWindow.location.href = url; } else { window.open(url, '_blank', 'noopener'); }
         setTimeout(() => {
           morph.classList.remove('active');
           path.setAttribute('d', 'M0,100 L0,100 L100,100 L100,100 Z');
