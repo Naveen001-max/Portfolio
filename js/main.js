@@ -137,7 +137,7 @@
     quickMenu.classList.remove('open');
     quickMenu.setAttribute('aria-hidden', 'true');
   }
-  ['menuTrigger', 'profileMenuBtn'].forEach((id) => {
+  ['menuTrigger'].forEach((id) => {
     const btn = document.getElementById(id);
     if (btn) btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -265,6 +265,8 @@
   document.querySelectorAll('.progress-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (btn.classList.contains('loading')) return;
+      // Open the tab synchronously, inside the click handler, or popup blockers kill it.
+      const openedWindow = window.open('', '_blank');
       btn.classList.add('loading');
       const label = btn.querySelector('.btn-label');
       const originalText = label.textContent;
@@ -272,7 +274,7 @@
       setTimeout(() => {
         btn.classList.add('done');
         label.textContent = 'Opened';
-        UI.liquidLaunch(btn.dataset.url, btn.dataset.name, btn);
+        UI.liquidLaunch(btn.dataset.url, btn.dataset.name, btn, openedWindow);
         setTimeout(() => {
           btn.classList.remove('loading', 'done');
           label.textContent = originalText;
