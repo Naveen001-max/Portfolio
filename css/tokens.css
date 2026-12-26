@@ -1,0 +1,106 @@
+/* ============================================================
+   DESIGN TOKENS — "Scenic Journey" theme
+   Hallmark-format token source of truth. Every color and font
+   in style.css references one of these; no raw hex/rgb inline.
+   ============================================================ */
+:root{
+  /* Surfaces (dusk-twilight base — the scenic sky sits behind these as translucent glass) */
+  --color-paper:        oklch(21% 0.028 258);
+  --color-paper-2:      oklch(25% 0.030 258);
+  --color-paper-3:      oklch(29% 0.032 258);
+  --color-rule:         oklch(38% 0.030 258);
+  --color-rule-2:       oklch(48% 0.032 258);
+
+  /* Ink (warm near-white, reads against the dark scenic sky) */
+  --color-ink:          oklch(97% 0.010 90);
+  --color-ink-2:        oklch(86% 0.016 88);
+  --color-muted:        oklch(72% 0.020 85);
+  --color-neutral:      oklch(61.5% 0.020 85);
+
+  /* The one accent — warm sunset amber. Same-hue transitions only, never multi-hue. */
+  --color-accent:       oklch(74% 0.165 55);
+  --color-accent-2:     oklch(64% 0.170 38);
+  --color-accent-ink:   oklch(16% 0.020 55);
+  --color-focus:        oklch(80% 0.180 55);
+
+  /* Status (fixed, not part of the accent system) */
+  --color-success:      oklch(74% 0.150 150);
+  --color-success-ink:  oklch(16% 0.020 150);
+
+  /* Fonts — 2 + 1 discipline: display/body sans, one mono for data/labels */
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-body:    "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --tracking-display: -0.01em;
+  --tracking-label: 0.08em;
+
+  /* Type scale — 1.25 ratio */
+  --text-xs:      0.75rem;
+  --text-sm:      0.875rem;
+  --text-md:      1.125rem;
+  --text-lg:      1.375rem;
+  --text-xl:      1.75rem;
+  --text-2xl:     2.25rem;
+  --text-display: clamp(2.6rem, 5vw + 1rem, 4.6rem);
+
+  /* Spacing — 4pt scale */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs:  0.75rem;
+  --space-sm:  1rem;
+  --space-md:  1.5rem;
+  --space-lg:  2rem;
+  --space-xl:  3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 7rem;
+
+  --rule-hair: 1px;
+  --rule-fine: 1.5px;
+  --radius-card:  16px;
+  --radius-pill:  999px;
+  --radius-input: 10px;
+  --shadow-card: 0 20px 60px -24px oklch(10% 0.02 258 / 0.6);
+
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long:  420ms;
+
+  /* Layout + glass-surface derivatives (card surfaces float over the scenic canvas) */
+  --maxw: 1180px;
+  --page-bg:       oklch(12% 0.022 258);
+  --color-glass:     oklch(24% 0.030 258 / 0.70);
+  --color-glass-2:   oklch(29% 0.032 258 / 0.78);
+  --color-glass-alt: oklch(16% 0.026 258 / 0.22);
+  --color-glass-nav: oklch(14% 0.024 258 / 0.82);
+}
+
+/* Light theme — same roles, inverted scale, same accent family */
+[data-theme="light"]{
+  --color-paper:        oklch(99% 0.006 90);
+  --color-paper-2:      oklch(97% 0.008 90);
+  --color-paper-3:      oklch(94% 0.010 90);
+  --color-rule:         oklch(88% 0.010 90);
+  --color-rule-2:       oklch(78% 0.012 90);
+
+  --color-ink:          oklch(18% 0.012 258);
+  --color-ink-2:        oklch(32% 0.016 258);
+  --color-muted:        oklch(46% 0.018 258);
+  --color-neutral:      oklch(56% 0.018 258);
+
+  --color-accent:       oklch(54% 0.175 45);
+  --color-accent-2:     oklch(46% 0.175 35);
+  --color-accent-ink:   oklch(99% 0.010 90);
+  --color-focus:        oklch(50% 0.185 45);
+
+  --shadow-card: 0 20px 50px -26px oklch(40% 0.02 258 / 0.3);
+
+  --page-bg:       oklch(97% 0.012 90);
+  --color-glass:     oklch(99% 0.006 90 / 0.80);
+  --color-glass-2:   oklch(94% 0.010 90 / 0.85);
+  --color-glass-alt: oklch(100% 0.004 90 / 0.35);
+  --color-glass-nav: oklch(99% 0.006 90 / 0.86);
+}
